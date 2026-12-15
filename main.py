@@ -103,6 +103,11 @@ def _factor_into(n, out):
     """Append the prime factors of n (no factor <= 97) to out."""
     if n == 1:
         return
+    if n < 9409:
+        # No factor <= 97 and below 97^2, so n itself is prime; this
+        # skips the square check and Miller-Rabin for small leftovers.
+        out.append(n)
+        return
     root = isqrt(n)
     if root * root == n:
         _factor_into(root, out)
